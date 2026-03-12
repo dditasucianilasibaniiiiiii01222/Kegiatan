@@ -2,15 +2,15 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Daftar Kegiatan Harian</title>
+    <title>Catatan Aktivitas Harian</title>
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #f2f2f2;
+            background-color: #e6f2ff;
             text-align: center;
         }
         h1 {
-            color: #333;
+            color: #2c3e50;
         }
         .container {
             background: white;
@@ -18,15 +18,19 @@
             margin: auto;
             padding: 20px;
             border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            box-shadow: 0 0 8px rgba(0,0,0,0.2);
         }
         input {
             padding: 8px;
-            width: 70%;
+            width: 65%;
         }
         button {
             padding: 8px 12px;
             cursor: pointer;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
         }
         ul {
             text-align: left;
@@ -36,11 +40,11 @@
 <body>
 
 <div class="container">
-    <h1>Daftar Kegiatan Harian</h1>
+    <h1>Catatan Aktivitas Harian</h1>
 
     <p id="tanggal"></p>
 
-    <input type="text" id="kegiatanInput" placeholder="Masukkan kegiatan...">
+    <input type="text" id="kegiatanInput" placeholder="Tulis aktivitas hari ini...">
     <button onclick="tambahKegiatan()">Tambah</button>
 
     <ul id="daftarKegiatan"></ul>
@@ -50,7 +54,7 @@
     // Menampilkan tanggal hari ini
     const tanggal = new Date();
     document.getElementById("tanggal").innerHTML =
-        "Tanggal: " + tanggal.toLocaleDateString();
+        "Hari ini: " + tanggal.toLocaleDateString();
 
     // Fungsi menambah kegiatan
     function tambahKegiatan() {
@@ -58,12 +62,21 @@
         const kegiatan = input.value;
 
         if (kegiatan === "") {
-            alert("Silakan masukkan kegiatan!");
+            alert("Kegiatan belum diisi!");
             return;
         }
 
         const li = document.createElement("li");
         li.textContent = kegiatan;
+
+        // tombol hapus
+        const tombolHapus = document.createElement("button");
+        tombolHapus.textContent = " Hapus";
+        tombolHapus.onclick = function() {
+            li.remove();
+        };
+
+        li.appendChild(tombolHapus);
 
         document.getElementById("daftarKegiatan").appendChild(li);
 
