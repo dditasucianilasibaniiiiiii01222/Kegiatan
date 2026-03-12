@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Kegiatan Harian</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input {
+            padding: 8px;
+            width: 70%;
+        }
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+        ul {
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Daftar Kegiatan Harian</h1>
+
+    <p id="tanggal"></p>
+
+    <input type="text" id="kegiatanInput" placeholder="Masukkan kegiatan...">
+    <button onclick="tambahKegiatan()">Tambah</button>
+
+    <ul id="daftarKegiatan"></ul>
+</div>
+
+<script>
+    // Menampilkan tanggal hari ini
+    const tanggal = new Date();
+    document.getElementById("tanggal").innerHTML =
+        "Tanggal: " + tanggal.toLocaleDateString();
+
+    // Fungsi menambah kegiatan
+    function tambahKegiatan() {
+        const input = document.getElementById("kegiatanInput");
+        const kegiatan = input.value;
+
+        if (kegiatan === "") {
+            alert("Silakan masukkan kegiatan!");
+            return;
+        }
+
+        const li = document.createElement("li");
+        li.textContent = kegiatan;
+
+        document.getElementById("daftarKegiatan").appendChild(li);
+
+        input.value = "";
+    }
+</script>
+
+</body>
+</html>
